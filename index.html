@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>工护云 | 智能预警与数据看板</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="screen">
+      <header class="top-title">
+        <div class="title-line"></div>
+        <h1>智能预警与数据看板</h1>
+        <p>实现设备状态可视化、告警自动化、工单闭环化，为企业运维决策提供数据支撑</p>
+      </header>
+
+      <section class="dashboard">
+        <div class="left-zone">
+          <section class="panel online-panel drill-card" data-view="devices" role="button" tabindex="0">
+            <div class="panel-head"><span class="head-icon">▣</span><strong>设备在线状态</strong></div>
+            <div class="online-cards">
+              <article>
+                <span>在线设备</span>
+                <strong>1,256<em>台</em></strong>
+              </article>
+              <article class="danger">
+                <span>离线设备</span>
+                <strong>74<em>台</em></strong>
+              </article>
+              <article>
+                <span>在线率</span>
+                <strong>94.5<em>%</em></strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel index-panel drill-card" data-view="metrics" role="button" tabindex="0">
+            <div class="panel-head"><span class="head-icon">▥</span><strong>关键指标</strong></div>
+            <div class="index-cards">
+              <article><span>运行时长</span><strong>3,256<em>h</em></strong></article>
+              <article class="hot"><span>温度</span><strong>56.3<em>℃</em></strong></article>
+              <article><span>电流</span><strong>12.4<em>A</em></strong></article>
+              <article class="purple"><span>振动</span><strong>2.8<em>mm/s</em></strong></article>
+            </div>
+          </section>
+
+          <section class="panel trend-panel drill-card" data-view="trend" role="button" tabindex="0">
+            <div class="panel-head">
+              <span class="head-icon">▱</span><strong>趋势曲线（近24小时）</strong>
+              <div class="legend"><i></i>温度 <i></i>电流 <i></i>振动</div>
+            </div>
+            <canvas id="trendChart" aria-label="趋势曲线"></canvas>
+          </section>
+
+          <section class="panel alarm-panel drill-card" data-view="alarms" role="button" tabindex="0">
+            <div class="panel-head"><span class="head-icon">●</span><strong>告警记录</strong></div>
+            <ul>
+              <li><b>高温</b><span>水泵设备 #02</span><em>10:25</em><strong>未处理</strong></li>
+              <li><b>振动</b><span>空压机 #01</span><em>09:43</em><strong class="doing">处理中</strong></li>
+              <li><b>电流</b><span>工业电机 #03</span><em>08:56</em><strong class="done">已处理</strong></li>
+              <li><b>离线</b><span>传感器 #07</span><em>07:31</em><strong class="done">已处理</strong></li>
+              <li><b>过载</b><span>边缘网关 #01</span><em>06:18</em><strong class="done">已处理</strong></li>
+            </ul>
+          </section>
+
+          <section class="panel ops-panel">
+            <div class="panel-head"><span class="head-icon">▦</span><strong>运维交互区</strong></div>
+            <div class="ops-grid">
+              <article class="ops-card work-mini drill-card" data-view="orders" role="button" tabindex="0">
+                <h3>处理工单</h3>
+                <div class="mini-donut"><span>326</span></div>
+                <p><i class="orange-dot"></i>待处理 <b>91</b></p>
+                <p><i class="blue-dot"></i>处理中 <b>104</b></p>
+                <p><i class="green-dot"></i>已完成 <b>111</b></p>
+              </article>
+
+              <article class="ops-card table-mini drill-card" data-view="devices" role="button" tabindex="0">
+                <h3>设备状态</h3>
+                <table>
+                  <tr><th>设备</th><th>产线</th><th>状态</th></tr>
+                  <tr><td>水泵#02</td><td>A</td><td class="ok">运行</td></tr>
+                  <tr><td>空压机#01</td><td>B</td><td class="warn">告警</td></tr>
+                  <tr><td>传感器#07</td><td>C</td><td class="off">离线</td></tr>
+                </table>
+              </article>
+
+              <article class="ops-card quality-mini drill-card" data-view="quality" role="button" tabindex="0">
+                <h3>当日不良统计</h3>
+                <div class="pie-box"></div>
+                <div class="quality-list">
+                  <span><i class="green-dot"></i>正常 89%</span>
+                  <span><i class="orange-dot"></i>预警 8%</span>
+                  <span><i class="red-dot"></i>故障 3%</span>
+                </div>
+              </article>
+
+              <article class="ops-card progress-mini drill-card" data-view="inspection" role="button" tabindex="0">
+                <h3>产能 / 巡检进度</h3>
+                <div class="progress-row"><span>今日巡检</span><b><i style="width: 82%"></i></b><em>82%</em></div>
+                <div class="progress-row"><span>工单闭环</span><b><i style="width: 74%"></i></b><em>74%</em></div>
+                <div class="mini-bars">
+                  <i style="height: 38%"></i>
+                  <i style="height: 62%"></i>
+                  <i style="height: 48%"></i>
+                  <i style="height: 88%"></i>
+                  <i style="height: 56%"></i>
+                  <i style="height: 72%"></i>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="right-zone">
+          <section class="panel loop-panel">
+            <div class="panel-head"><span class="head-icon">⚙</span><strong>智能运维闭环</strong></div>
+            <div class="loop-body">
+              <div class="steps">
+                <article class="drill-card" data-view="metrics" role="button" tabindex="0"><b>01</b><div><strong>数据采集</strong><span>多源数据实时采集，感知设备运行状态</span></div></article>
+                <article class="drill-card" data-view="alarms" role="button" tabindex="0"><b>02</b><div><strong>异常识别</strong><span>AI算法识别异常，定位问题根因</span></div></article>
+                <article class="drill-card" data-view="alarms" role="button" tabindex="0"><b>03</b><div><strong>预警推送</strong><span>多通道推送预警，分级及时触达</span></div></article>
+                <article class="drill-card" data-view="orders" role="button" tabindex="0"><b>04</b><div><strong>工单处理</strong><span>自动生成工单，过程可追溯</span></div></article>
+                <article class="drill-card" data-view="analysis" role="button" tabindex="0"><b>05</b><div><strong>复盘优化</strong><span>数据复盘沉淀，优化运维策略</span></div></article>
+              </div>
+              <div class="benefits">
+                <article><i>◎</i><strong>状态可视</strong><span>设备状态一屏掌握，透明化管理</span></article>
+                <article><i>✦</i><strong>预警及时</strong><span>异常秒级发现，减少停机损失</span></article>
+                <article><i>♙</i><strong>巡检减负</strong><span>智能替代人工，提升巡检效率</span></article>
+                <article><i>↗</i><strong>决策支撑</strong><span>数据驱动决策，优化运维策略</span></article>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="view-layer" data-page="devices" aria-hidden="true">
+        <header><button class="back-btn" type="button">返回总览</button><h2>设备在线状态详情</h2><span>Device Status Detail</span></header>
+        <div class="subgrid devices-view">
+          <article class="sub-panel"><h3>设备台账</h3><table><tr><th>设备编号</th><th>设备名称</th><th>产线</th><th>状态</th><th>最后上报</th></tr><tr><td>DEV-002</td><td>水泵设备 #02</td><td>A线</td><td class="ok">运行</td><td>10:25:33</td></tr><tr><td>DEV-011</td><td>空压机 #01</td><td>B线</td><td class="warn">告警</td><td>10:24:18</td></tr><tr><td>SEN-007</td><td>振动传感器 #07</td><td>C线</td><td class="off">离线</td><td>07:31:02</td></tr><tr><td>DEV-018</td><td>工业电机 #03</td><td>A线</td><td class="ok">运行</td><td>10:25:11</td></tr></table></article>
+          <article class="sub-panel"><h3>在线状态分布</h3><div class="big-donut"><b>94.5%</b><span>在线率</span></div></article>
+          <article class="sub-panel"><h3>产线设备数量</h3><div class="bar-list"><p><span>A线</span><b><i style="width: 86%"></i></b><em>486</em></p><p><span>B线</span><b><i style="width: 72%"></i></b><em>392</em></p><p><span>C线</span><b><i style="width: 48%"></i></b><em>258</em></p><p><span>D线</span><b><i style="width: 34%"></i></b><em>120</em></p></div></article>
+        </div>
+      </section>
+
+      <section class="view-layer" data-page="orders" aria-hidden="true">
+        <header><button class="back-btn" type="button">返回总览</button><h2>工单闭环处理</h2><span>Work Order Loop</span></header>
+        <div class="subgrid orders-view">
+          <article class="sub-panel"><h3>工单列表</h3><table><tr><th>工单号</th><th>设备</th><th>类型</th><th>负责人</th><th>状态</th></tr><tr><td>WO-1025</td><td>水泵#02</td><td>高温</td><td>张工</td><td class="warn">待处理</td></tr><tr><td>WO-1024</td><td>空压机#01</td><td>振动</td><td>李工</td><td class="doing">处理中</td></tr><tr><td>WO-1019</td><td>工业电机#03</td><td>电流</td><td>王工</td><td class="ok">已完成</td></tr></table></article>
+          <article class="sub-panel"><h3>闭环进度</h3><div class="bar-list"><p><span>待处理</span><b><i class="orange-bar" style="width: 28%"></i></b><em>91</em></p><p><span>处理中</span><b><i style="width: 32%"></i></b><em>104</em></p><p><span>已完成</span><b><i class="green-bar" style="width: 34%"></i></b><em>111</em></p><p><span>已关闭</span><b><i class="violet-bar" style="width: 6%"></i></b><em>20</em></p></div></article>
+          <article class="sub-panel"><h3>处理SOP</h3><ol class="sop-list"><li>确认告警触发数据与阈值</li><li>现场复核设备状态</li><li>填写处理过程和备件消耗</li><li>复测正常后关闭工单</li></ol></article>
+        </div>
+      </section>
+
+      <section class="view-layer" data-page="alarms" aria-hidden="true">
+        <header><button class="back-btn" type="button">返回总览</button><h2>异常告警中心</h2><span>Alarm Center</span></header>
+        <div class="subgrid alarms-view">
+          <article class="sub-panel"><h3>告警明细</h3><table><tr><th>等级</th><th>设备</th><th>触发值</th><th>阈值</th><th>状态</th></tr><tr><td class="off">一级</td><td>水泵#02</td><td>96℃</td><td>80℃</td><td>未处理</td></tr><tr><td class="warn">二级</td><td>空压机#01</td><td>4.8mm/s</td><td>3.5mm/s</td><td>处理中</td></tr><tr><td class="ok">三级</td><td>电机#03</td><td>18.2A</td><td>16A</td><td>已处理</td></tr></table></article>
+          <article class="sub-panel"><h3>告警类型占比</h3><div class="pie-legend"><div class="big-pie"></div><p><i class="red-dot"></i>温度 36%</p><p><i class="orange-dot"></i>振动 28%</p><p><i class="blue-dot"></i>电流 21%</p><p><i class="green-dot"></i>离线 15%</p></div></article>
+          <article class="sub-panel"><h3>处置建议</h3><div class="suggest-list"><p>水泵#02：检查轴承与冷却系统</p><p>空压机#01：复核地脚螺栓与皮带张力</p><p>传感器#07：检查网关供电与信号强度</p></div></article>
+        </div>
+      </section>
+
+      <section class="view-layer" data-page="metrics" aria-hidden="true">
+        <header><button class="back-btn" type="button">返回总览</button><h2>关键指标采集</h2><span>Realtime Metrics</span></header>
+        <div class="subgrid metrics-view">
+          <article class="sub-panel metric-big">
+            <h3>实时采集值</h3>
+            <div><b>56.3℃</b><span>温度</span><em>阈值 80℃</em></div>
+            <div><b>12.4A</b><span>电流</span><em>阈值 16A</em></div>
+            <div><b>2.8mm/s</b><span>振动</span><em>阈值 3.5mm/s</em></div>
+            <div><b>98.6%</b><span>采集成功率</span><em>近 1 小时</em></div>
+            <div><b>42ms</b><span>平均延迟</span><em>网关响应</em></div>
+            <div><b>24h</b><span>本地缓存</span><em>断网保护</em></div>
+          </article>
+          <article class="sub-panel">
+            <h3>采集质量</h3>
+            <div class="bar-list">
+              <p><span>上报完整率</span><b><i style="width: 98%"></i></b><em>98%</em></p>
+              <p><span>边缘缓存</span><b><i style="width: 42%"></i></b><em>42%</em></p>
+              <p><span>网络质量</span><b><i style="width: 86%"></i></b><em>86%</em></p>
+              <p><span>传感器健康</span><b><i style="width: 91%"></i></b><em>91%</em></p>
+              <p><span>数据清洗率</span><b><i style="width: 76%"></i></b><em>76%</em></p>
+            </div>
+          </article>
+          <article class="sub-panel">
+            <h3>接入链路</h3>
+            <table>
+              <tr><th>节点</th><th>协议</th><th>状态</th><th>延迟</th></tr>
+              <tr><td>温度传感器</td><td>MQTT</td><td class="ok">在线</td><td>38ms</td></tr>
+              <tr><td>电流采集器</td><td>Modbus</td><td class="ok">在线</td><td>45ms</td></tr>
+              <tr><td>振动传感器</td><td>MQTT</td><td class="warn">波动</td><td>62ms</td></tr>
+              <tr><td>边缘网关</td><td>HTTP</td><td class="ok">同步</td><td>42ms</td></tr>
+            </table>
+            <div class="suggest-list compact"><p>网关断网后本地缓存 24 小时</p><p>传感器异常自动生成离线提醒</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view-layer" data-page="quality" aria-hidden="true">
+        <header><button class="back-btn" type="button">返回总览</button><h2>质量与不良统计</h2><span>Quality Analysis</span></header>
+        <div class="subgrid quality-view">
+          <article class="sub-panel"><h3>当日不良项目</h3><table><tr><th>项目</th><th>数量</th><th>占比</th></tr><tr><td>温度越限</td><td>18</td><td>36%</td></tr><tr><td>振动异常</td><td>14</td><td>28%</td></tr><tr><td>电流波动</td><td>10</td><td>20%</td></tr></table></article>
+          <article class="sub-panel"><h3>质量分布</h3><div class="big-pie quality-pie"></div></article>
+          <article class="sub-panel"><h3>优化动作</h3><ol class="sop-list"><li>提高重点设备巡检频次</li><li>优化高温设备冷却策略</li><li>复盘重复异常原因</li></ol></article>
+        </div>
+      </section>
+
+      <section class="view-layer" data-page="inspection" aria-hidden="true">
+        <header><button class="back-btn" type="button">返回总览</button><h2>巡检与产能进度</h2><span>Inspection Progress</span></header>
+        <div class="subgrid inspection-view">
+          <article class="sub-panel"><h3>巡检任务</h3><table><tr><th>任务</th><th>负责人</th><th>进度</th></tr><tr><td>A线设备巡检</td><td>张工</td><td class="ok">已完成</td></tr><tr><td>B线温度复核</td><td>李工</td><td class="warn">进行中</td></tr><tr><td>C线网关检查</td><td>王工</td><td>待开始</td></tr></table></article>
+          <article class="sub-panel"><h3>产能进度</h3><div class="bar-list"><p><span>A线</span><b><i style="width: 82%"></i></b><em>82%</em></p><p><span>B线</span><b><i style="width: 76%"></i></b><em>76%</em></p><p><span>C线</span><b><i style="width: 61%"></i></b><em>61%</em></p></div></article>
+          <article class="sub-panel"><h3>今日提醒</h3><div class="suggest-list"><p>B线空压机需复测振动值</p><p>C线网关信号弱，建议调整位置</p><p>A线水泵温度恢复后关闭工单</p></div></article>
+        </div>
+      </section>
+
+      <section class="view-layer" data-page="trend" aria-hidden="true">
+        <header><button class="back-btn" type="button">返回总览</button><h2>趋势曲线分析</h2><span>Trend Analysis</span></header>
+        <div class="subgrid trend-view">
+          <article class="sub-panel trend-large"><h3>近24小时多指标曲线</h3><canvas id="detailTrendChart"></canvas></article>
+          <article class="sub-panel"><h3>波动解读</h3><div class="suggest-list"><p>08:00 后温度持续上升，疑似冷却效率下降</p><p>振动曲线出现两次尖峰，建议复核轴承状态</p><p>电流整体平稳，暂无过载趋势</p></div></article>
+        </div>
+      </section>
+
+      <section class="view-layer" data-page="analysis" aria-hidden="true">
+        <header><button class="back-btn" type="button">返回总览</button><h2>复盘优化分析</h2><span>Review & Optimization</span></header>
+        <div class="subgrid analysis-view">
+          <article class="sub-panel"><h3>复盘结论</h3><div class="suggest-list"><p>重复告警主要集中在水泵、空压机和网关设备</p><p>温度类告警占比最高，需优化散热与保养计划</p><p>离线告警多发生在夜间，建议检查网关供电</p></div></article>
+          <article class="sub-panel"><h3>优化收益</h3><div class="metric-big"><div><b>30%</b><span>停机率下降</span></div><div><b>40%</b><span>运维成本下降</span></div><div><b>92%</b><span>工单闭环率</span></div></div></article>
+          <article class="sub-panel"><h3>下步动作</h3><ol class="sop-list"><li>建立高温设备周保养机制</li><li>沉淀异常案例进入实训中心</li><li>优化阈值，减少重复误报</li></ol></article>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
